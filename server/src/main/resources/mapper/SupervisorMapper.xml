@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neusoft.aqm.mapper.SupervisorMapper">
+    <resultMap id="BaseResultMap" type="com.neusoft.aqm.po.Supervisor">
+        <id column="tel_id" property="telId"/>
+        <result column="password" property="password"/>
+        <result column="real_name" property="realName"/>
+        <result column="birthday" property="birthday"/>
+        <result column="sex" property="sex"/>
+        <result column="remarks" property="remarks"/>
+    </resultMap>
+    <select id="selectByTelIdAndPassword" resultMap="BaseResultMap">
+        SELECT * FROM supervisor WHERE tel_id = #{param1} AND password = #{param2}
+    </select>
+    <select id="selectByTelId" resultMap="BaseResultMap">
+        SELECT * FROM supervisor WHERE tel_id = #{telId}
+    </select>
+</mapper>
